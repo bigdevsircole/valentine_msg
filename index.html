@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <meta property="og:title" content="A Valentine Message For You" />
+    <meta property="og:description" content="A special Valentine's Day message. Tap to open the envelope and discover a heartfelt surprise!" />
+    <meta property="og:image" content="/assests/thumbnail.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A Valentine Message For You" />
+    <meta name="twitter:description" content="A special Valentine's Day message. Tap to open the envelope and discover a heartfelt surprise!" />
+    <meta name="twitter:image" content="/assests/thumbnail.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        
+        <div class="screen active" id="screen-1" onclick="nextScreen(2)">
+            <div class="envelope-wrapper">
+                <div class="envelope">
+                    <div class="heart-seal">❤</div>
+                </div>
+            </div>
+            <p style="margin-top: 30px;">Tap to open</p>
+        </div>
+
+        <div class="screen" id="screen-2">
+            <h1>A Valentine Note</h1>
+            <p class="italic-text">Back in 2024, we fell in love with coding.</p>
+            <button class="btn" onclick="nextScreen(3)">Continue</button>
+        </div>
+
+        <div class="screen" id="screen-3">
+            <h3>Did you remember Project X</h3>
+            <div class="polaroid">
+                <img src="/assests/project_x.jpg" class="circle-image" alt="project_x">
+                <p style="margin: 10px 0 0 0; font-size: 0.8rem;">The late-night debugging sessions and team hustle...</p>
+            </div>
+            <button class="btn" onclick="nextScreen(4)">One more thing</button>
+        </div>
+
+        <div class="screen" id="screen-4">
+            <h1 style="font-size: 4rem; color: var(--accent);">❤</h1>
+            <h2 class="italic-text">I missed the weekly stipends.</h2>
+            <p>Some of us would love to go back to HTA but...</p>
+            <button class="btn" onclick="nextScreen(5)">Continue</button>
+        </div>
+
+        <div class="screen" id="screen-5">
+            <h1>Did Abimbola's strikes humbled you. LOL</h1>
+            <p>Regardless, every strikes made us better.</p>
+            <button class="btn" onclick="handleYes()">Give a ❤ to DeBrain</button>
+            <button class="btn btn-outline" onclick="triggerHug()">Team Kazuki, click here</button>
+        </div>
+
+        <div class="screen" id="screen-6">
+            <h2>High-Five Loading...</h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="hug-progress"></div>
+            </div>
+            <p id="hug-text">0%</p>
+        </div>
+
+        <div class="screen" id="screen-7">
+            <img src="/assests//team_kazuki.jpeg" class="circle-image" alt="High-Five">
+            <h2>High-Five Delivered!</h2>
+            <p>Team energy sent successfully.</p>
+            <button class="btn" onclick="nextScreen(5)">Back To The Big Question</button>
+        </div>
+
+        <div class="screen" id="screen-8">
+            <div class="date-card">
+                <div class="cal-icon">✨</div>
+                <h1>Happy Valentine's Day</h1>
+                <p>Best teammate I've ever met.</p>
+                <h2 style="font-size: 2rem;">Keep Winning</h2>
+                <button class="btn btn-outline" onclick="alert('Added to your teammate calendar!')">Add to Calendar</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
