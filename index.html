@@ -3,83 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For You</title>
-    <meta property="og:title" content="A Valentine Message For You" />
-    <meta property="og:description" content="A special Valentine's Day message. Tap to open the envelope and discover a heartfelt surprise!" />
+    <title>For You, Julie ❤️</title>
+    <meta property="og:title" content="A Love Message For You" />
+    <meta property="og:description" content="A special love message. Tap to open the envelope and discover a heartfelt surprise!" />
     <meta property="og:image" content="/assests/thumbnail.png" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="A Valentine Message For You" />
-    <meta name="twitter:description" content="A special Valentine's Day message. Tap to open the envelope and discover a heartfelt surprise!" />
+    <meta name="twitter:title" content="My love for you" />
+    <meta name="twitter:description" content="A special love message. Tap to open the envelope and discover a heartfelt surprise!" />
     <meta name="twitter:image" content="/assests/thumbnail.png" />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <style>
-    </style>
 </head>
 <body>
+
+    <!-- Background music -->
+    <audio id="bg-music" src="/assests/Lord%20Huron%20-%20The%20Night%20We%20Met.mp3" loop preload="auto"></audio>
+
+    <!-- Music toggle button -->
+    <button class="music-btn" id="music-btn" title="Toggle music" onclick="toggleMusic()">
+        🎵
+    </button>
+
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="hearts-bg"></div>
+
     <div class="phone-frame">
-        
+
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 1: Envelope                     -->
+        <!-- ══════════════════════════════════════ -->
         <div class="screen active" id="screen-1" onclick="nextScreen(2)">
+            <div class="sparkles" id="sparkles-1"></div>
+            <p class="screen-label">A message just for you…</p>
             <div class="envelope-wrapper">
                 <div class="envelope">
+                    <div class="envelope-flap"></div>
                     <div class="heart-seal">❤</div>
                 </div>
             </div>
-            <p style="margin-top: 30px;">Tap to open</p>
+            <p class="tap-hint pulse">Tap to open ✨</p>
         </div>
 
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 2: Welcome                      -->
+        <!-- ══════════════════════════════════════ -->
         <div class="screen" id="screen-2">
-            <h1>A Valentine Note</h1>
-            <p class="italic-text">Back in 2024, we fell in love with coding.</p>
-            <button class="btn" onclick="nextScreen(3)">Continue</button>
+            <div class="sparkles" id="sparkles-2"></div>
+            <div class="love-icon animate-bounce">💌</div>
+            <h1>To my lovely Julie</h1>
+            <p class="italic-text">Even in the middle of everything, you are always on my mind.</p>
+            <button class="btn" onclick="nextScreen(3)">Continue →</button>
         </div>
 
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 3: Julie's Portrait Reveal      -->
+        <!-- ══════════════════════════════════════ -->
         <div class="screen" id="screen-3">
-            <h3>Did you remember Project X</h3>
-            <div class="polaroid">
-                <img src="/assests/project_x.jpg" class="circle-image" alt="project_x">
-                <p style="margin: 10px 0 0 0; font-size: 0.8rem;">The late-night debugging sessions and team hustle...</p>
+            <p class="screen-label">The one on my mind…</p>
+            <div class="portrait-frame-wrapper">
+                <div class="portrait-glow-ring"></div>
+                <div class="portrait-frame">
+                    <img
+                        src="/assests/Julie%20Charlene%20Vogt.jpeg"
+                        alt="Julie Charlene Vogt"
+                        class="portrait-img"
+                    />
+                    <div class="portrait-petals">
+                        <span>🌹</span><span>✨</span><span>💖</span><span>🌹</span>
+                    </div>
+                </div>
             </div>
-            <button class="btn" onclick="nextScreen(4)">One more thing</button>
+            <div class="portrait-caption-card">
+                <p class="portrait-name">Julie Charlene Vogt</p>
+                <p class="portrait-sub italic-text">You carry a kind of grace that's impossible to forget.</p>
+            </div>
+            <button class="btn" onclick="nextScreen(5)">There's a letter for you 💌</button>
         </div>
 
-        <div class="screen" id="screen-4">
-            <h1 style="font-size: 4rem; color: var(--accent);">❤</h1>
-            <h2 class="italic-text">I missed the weekly stipends.</h2>
-            <p>Some of us would love to go back to HTA but...</p>
-            <button class="btn" onclick="nextScreen(5)">Continue</button>
-        </div>
-
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 5: Love Letter — part 1         -->
+        <!-- ══════════════════════════════════════ -->
         <div class="screen" id="screen-5">
-            <h1>Did Abimbola's strikes humbled you. LOL</h1>
-            <p>Regardless, every strikes made us better.</p>
-            <button class="btn" onclick="handleYes()">Give a ❤ to DeBrain</button>
-            <button class="btn btn-outline" onclick="triggerHug()">Team Kazuki, click here</button>
-        </div>
-
-        <div class="screen" id="screen-6">
-            <h2>High-Five Loading...</h2>
-            <div class="progress-container">
-                <div class="progress-bar" id="hug-progress"></div>
+            <div class="letter-card reveal-card">
+                <div class="letter-header">
+                    <span class="letter-rose">🌹</span>
+                    <span class="letter-title">A letter for you</span>
+                    <span class="letter-rose">🌹</span>
+                </div>
+                <p class="letter-body">
+                    No matter how busy life gets, there's a quiet place in my heart where it's just you and me — and that never changes.
+                </p>
             </div>
-            <p id="hug-text">0%</p>
+            <button class="btn" onclick="nextScreen(6)">Keep reading…</button>
         </div>
 
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 6: Love Letter — part 2         -->
+        <!-- ══════════════════════════════════════ -->
+        <div class="screen" id="screen-6">
+            <div class="letter-card reveal-card">
+                <p class="letter-body">
+                    You bring something into my life that's rare… something <em>real</em>. Your care, your patience, the way you stand by me — it gives me strength more than you know.
+                </p>
+                <p class="letter-body" style="margin-top: 14px;">
+                    Not everyone understands what it means to truly support someone, but <strong>you do</strong>.
+                </p>
+            </div>
+            <button class="btn" onclick="nextScreen(7)">There's more… ❤️</button>
+        </div>
+
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 7: Love Letter — part 3         -->
+        <!-- ══════════════════════════════════════ -->
         <div class="screen" id="screen-7">
-            <img src="/assests//team_kazuki.jpeg" class="circle-image" alt="High-Five">
-            <h2>High-Five Delivered!</h2>
-            <p>Team energy sent successfully.</p>
-            <button class="btn" onclick="nextScreen(5)">Back To The Big Question</button>
+            <div class="letter-card reveal-card">
+                <p class="letter-body">
+                    I'm building things, working hard, chasing what I believe in — but I also believe in <em>us</em>. I believe in the moments we haven't had yet, the memories we're going to create, and the life we're slowly working toward together.
+                </p>
+            </div>
+            <button class="btn" onclick="nextScreen(8)">Almost there… 💫</button>
         </div>
 
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 8: Love Letter — part 4         -->
+        <!-- ══════════════════════════════════════ -->
         <div class="screen" id="screen-8">
-            <div class="date-card">
-                <div class="cal-icon">✨</div>
-                <h1>Happy Valentine's Day</h1>
-                <p>Best teammate I've ever met.</p>
-                <h2 style="font-size: 2rem;">Keep Winning</h2>
-                <button class="btn btn-outline" onclick="alert('Added to your teammate calendar!')">Add to Calendar</button>
+            <div class="letter-card reveal-card">
+                <p class="letter-body">
+                    When the time comes, I don't want distractions, I don't want noise — I just want <em>you</em>.
+                </p>
+                <p class="letter-body" style="margin-top: 14px;">
+                    Real moments. Real connection. Real love.
+                </p>
+                <p class="letter-body" style="margin-top: 14px;">
+                    Until then, stay patient with me. Stay close to me in your heart the way I keep you in mine.
+                </p>
+            </div>
+            <button class="btn" onclick="nextScreen(9)">One final thing… 🌹</button>
+        </div>
+
+        <!-- ══════════════════════════════════════ -->
+        <!-- Screen 9: Grand Finale                 -->
+        <!-- ══════════════════════════════════════ -->
+        <div class="screen" id="screen-9">
+            <div class="finale-hearts" id="finale-hearts"></div>
+            <div class="finale-card">
+                <div class="finale-icon animate-throb">❤️</div>
+                <h1 class="finale-title">Always and forever,</h1>
+                <h2 class="finale-subtitle">Yours ❤️</h2>
+                <p class="finale-tagline">Keep winning, Julie. I'm rooting for us. 🌹</p>
+                <button class="btn btn-outline read-again-btn" onclick="nextScreen(1)">
+                    🔁 Read Again
+                </button>
             </div>
         </div>
 
